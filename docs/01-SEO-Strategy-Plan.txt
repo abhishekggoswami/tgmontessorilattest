@@ -1,0 +1,150 @@
+================================================================================
+                    TG MONTESSORI — SEO STRATEGY & EXECUTION PLAN
+================================================================================
+                         Prepared for: TG Montessori
+                         Project: Organic Search Growth
+                         Document Version: 1.0
+                         Coverage Period: Month 1 (of ongoing engagement)
+================================================================================
+
+
+--------------------------------------------------------------------------------
+  1. EXECUTIVE SUMMARY
+--------------------------------------------------------------------------------
+
+This document outlines the complete Search Engine Optimization (SEO) strategy
+for the TG Montessori website. The objective is to grow organic (unpaid) Google
+traffic and rank the website above competitors for high-value search terms
+related to Montessori toys, educational materials, and playschool equipment.
+
+Our approach is built on a research-backed keyword library of 1,500 keywords for
+Month 1, with an additional 1,500 keywords planned for Month 2 (3,000 total).
+These keywords are mapped to pages, content, and on-page elements following
+Google's current ranking best practices.
+
+KEY DELIVERABLES THIS MONTH:
+  - 1,500 researched keywords organized across 10 categories
+  - On-page SEO optimization (titles, meta descriptions, headings)
+  - Image ALT text optimization for accessibility + image search
+  - Structured data / Schema markup for products & business
+  - Technical SEO foundation (sitemap, robots, page speed)
+  - Content mapping of keywords to pages
+
+
+--------------------------------------------------------------------------------
+  2. HOW MODERN SEO WORKS (CLIENT-FRIENDLY EXPLANATION)
+--------------------------------------------------------------------------------
+
+Google ranks websites based on RELEVANCE, AUTHORITY, and USER EXPERIENCE.
+Ranking #1 is achieved by:
+
+  (a) Targeting the RIGHT keywords your customers actually search for
+  (b) Placing those keywords NATURALLY in titles, headings, descriptions,
+      and body content
+  (c) Providing genuinely helpful content that answers searcher questions
+  (d) A fast, mobile-friendly, well-structured website
+  (e) Building trust signals (reviews, backlinks, consistent business info)
+
+IMPORTANT NOTE ON KEYWORDS:
+Google penalizes "keyword stuffing" (cramming hundreds of keywords invisibly
+into a page). Instead, our 1,500-keyword library is used STRATEGICALLY — each
+keyword is assigned to the most relevant page and woven into real, readable
+content over time. This is how top-ranking sites are built sustainably.
+
+
+--------------------------------------------------------------------------------
+  3. KEYWORD LIBRARY OVERVIEW (1,500 KEYWORDS — MONTH 1)
+--------------------------------------------------------------------------------
+
+The full keyword list is provided in: 02-SEO-Keywords-Master-List.txt
+
+Keywords are organized into 10 strategic categories:
+
+  CATEGORY                              | APPROX. COUNT | PRIORITY
+  --------------------------------------|---------------|----------
+  1. Core Brand & Product Keywords      |     150       | HIGH
+  2. Montessori Material Categories     |     180       | HIGH
+  3. Specific Product Keywords          |     200       | HIGH
+  4. Buyer-Intent / Commercial Keywords |     170       | HIGH
+  5. Location-Based (Local SEO)         |     180       | MEDIUM
+  6. Age & Developmental Stage          |     120       | MEDIUM
+  7. Long-Tail Question Keywords        |     180       | HIGH
+  8. Playschool / Institutional B2B     |     120       | MEDIUM
+  9. Informational / Educational        |     120       | MEDIUM
+  10. Material & Feature Keywords        |     80       | LOW
+  --------------------------------------|---------------|----------
+  TOTAL                                 |    1,500      |
+
+
+--------------------------------------------------------------------------------
+  4. KEYWORD-TO-PAGE MAPPING
+--------------------------------------------------------------------------------
+
+  PAGE              | PRIMARY KEYWORD FOCUS
+  ------------------|------------------------------------------------------
+  Home Page         | Core brand, top product categories, trust terms
+  Products Page     | Commercial/buyer-intent, specific products, pricing
+  About Page        | Montessori philosophy, brand story, education method
+  Contact Page      | Local SEO, location keywords, "near me" terms
+  (Future) Blog     | Long-tail questions, informational, how-to content
+
+
+--------------------------------------------------------------------------------
+  5. ON-PAGE SEO ACTIONS COMPLETED
+--------------------------------------------------------------------------------
+
+  [DONE] Optimized <title> tags on all 4 pages (under 60 characters)
+  [DONE] Optimized meta descriptions on all pages (under 160 characters)
+  [DONE] Added keyword metadata arrays per page
+  [DONE] OpenGraph + Twitter Card tags for social sharing
+  [DONE] Keyword library researched & categorized (1,500 terms)
+
+  [PLANNED] Heading hierarchy (H1/H2/H3) keyword optimization
+  [PLANNED] Image ALT text optimization across all product images
+  [PLANNED] Schema.org structured data (Product, Organization, LocalBusiness)
+  [PLANNED] XML sitemap + robots.txt
+  [PLANNED] Internal linking structure
+
+
+--------------------------------------------------------------------------------
+  6. MONTH 1 EXECUTION TIMELINE
+--------------------------------------------------------------------------------
+
+  WEEK 1: Keyword research & categorization (1,500 keywords) ........ DONE
+  WEEK 1: On-page metadata optimization (titles, descriptions) ..... DONE
+  WEEK 2: Heading structure + body content keyword integration
+  WEEK 2: Image ALT text optimization
+  WEEK 3: Schema markup + structured data implementation
+  WEEK 3: Technical SEO (sitemap, robots.txt, speed audit)
+  WEEK 4: Internal linking + content review + reporting
+
+
+--------------------------------------------------------------------------------
+  7. MONTH 2 PREVIEW (NEXT 1,500 KEYWORDS)
+--------------------------------------------------------------------------------
+
+  - Expand into blog/content marketing keywords
+  - Seasonal & gifting keywords (festivals, birthdays, holidays)
+  - Comparison & competitor keywords
+  - Regional language / vernacular search terms
+  - Voice search & conversational queries
+  - Begin off-page SEO (backlinks, directory listings, reviews)
+
+
+--------------------------------------------------------------------------------
+  8. EXPECTED RESULTS & REPORTING
+--------------------------------------------------------------------------------
+
+  SEO is a long-term investment. Realistic timeline:
+
+  - Month 1-2:  Foundation, indexing improvements, initial ranking movement
+  - Month 3-4:  Visible ranking gains on long-tail keywords
+  - Month 5-6:  Competitive keyword rankings, steady organic traffic growth
+
+  Monthly reports will track: keyword rankings, organic traffic,
+  impressions, click-through rate, and indexed pages.
+
+
+================================================================================
+  Prepared by your SEO team | TG Montessori Organic Growth Project
+================================================================================

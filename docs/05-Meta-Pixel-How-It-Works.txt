@@ -1,0 +1,276 @@
+================================================================================
+  META PIXEL — COMPLETE TECHNICAL STORY
+  TG Montessori Website
+  Prepared by: Development Team
+  Date: June 2026
+================================================================================
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 1 — WHAT IS A META PIXEL?
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+The Meta Pixel (formerly Facebook Pixel) is a small JavaScript snippet provided
+by Meta (Facebook/Instagram). When placed on your website, it acts as a bridge
+between your website and your Meta Ads account.
+
+In simple terms:
+  - A visitor opens your website.
+  - The Pixel code runs silently in their browser.
+  - It sends information about that visit back to Meta's servers.
+  - This data is used to power your Facebook and Instagram advertising.
+
+Your Pixel ID: 1010073434853765
+This ID uniquely identifies YOUR business account. All data collected by this
+Pixel flows into your Meta Business Manager under this ID.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 2 — HOW IT WAS INSTALLED (TECHNICAL DETAILS)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+FILE CHANGED: app/layout.tsx
+
+The Meta Pixel was added using Next.js's built-in <Script> component with the
+strategy="afterInteractive" setting. This is the correct, recommended way to
+add third-party tracking scripts in a Next.js application.
+
+Here is what was added to the code:
+
+  <Script id="meta-pixel" strategy="afterInteractive">
+    {`
+      !function(f,b,e,v,n,t,s)
+      { ... Pixel base code ... }
+      fbq('init', '1010073434853765');
+      fbq('track', 'PageView');
+    `}
+  </Script>
+  <noscript>
+    <img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=1010073434853765&ev=PageView&noscript=1"
+    />
+  </noscript>
+
+WHY layout.tsx?
+  The root layout.tsx file in Next.js wraps EVERY page of the website — Home,
+  Products, About, Contact, and any future pages. Placing the Pixel here means
+  it automatically loads on every single page without needing to copy-paste the
+  code into each page file individually.
+
+WHY strategy="afterInteractive"?
+  Next.js offers three loading strategies for scripts:
+    - beforeInteractive  : Loads before the page is usable. Used for critical
+                           scripts only. NOT appropriate for tracking pixels.
+    - afterInteractive   : Loads after the page becomes interactive. This is
+                           what we used. Equivalent to placing the script just
+                           before </body> in traditional HTML.
+    - lazyOnload         : Loads during browser idle time. Slightly too late
+                           for accurate PageView tracking.
+
+  "afterInteractive" is the correct balance — the page loads fast for the
+  visitor first, then the Pixel fires without slowing anything down.
+
+WHY the <noscript> fallback?
+  A very small number of users (less than 1%) have JavaScript disabled in their
+  browser. For these users, the JavaScript Pixel will not run. The <noscript>
+  tag contains a 1x1 invisible image that fires as a fallback. When the browser
+  loads this image, it sends a PageView signal to Meta's servers through a
+  simple image request instead of JavaScript. This ensures maximum data capture.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 3 — WHAT HAPPENS STEP BY STEP WHEN A USER VISITS THE SITE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Here is the exact sequence of events every time someone opens tgmontessori.com:
+
+  STEP 1 — User opens the website
+    The browser requests the page from the Vercel server.
+    The HTML, CSS, and main JavaScript for the page load first.
+    The page becomes visible and interactive for the user.
+
+  STEP 2 — Pixel initializes (fbq 'init')
+    After the page is interactive, the Meta Pixel script loads.
+    The first command "fbq('init', '1010073434853765')" runs.
+    This sets up the Pixel in the browser's memory and associates all
+    future events on this browser session with YOUR Pixel ID.
+    At this point, the Pixel also reads any Meta cookies already in the
+    user's browser (from Facebook/Instagram sessions) to identify the visitor.
+
+  STEP 3 — PageView fires (fbq 'track', 'PageView')
+    The second command "fbq('track', 'PageView')" runs immediately after.
+    This sends a signal to Meta's servers saying:
+      "Someone just viewed a page on tgmontessori.com"
+    The data sent includes:
+      - The URL they visited
+      - Their browser type
+      - Their approximate location (country/city)
+      - The time of visit
+      - A hashed identifier if they are a logged-in Facebook/Instagram user
+
+  STEP 4 — Data arrives at Meta Business Manager
+    Within seconds, this PageView event appears in your Meta Events Manager
+    dashboard under Pixel ID 1010073434853765.
+    You can see it in real-time in the Test Events tool in Meta Business Manager.
+
+  STEP 5 — User navigates to another page (e.g., Products page)
+    Because the Pixel is in the root layout, it is already loaded.
+    Next.js handles page transitions without a full browser reload.
+    The Pixel fires a new PageView for the Products URL automatically.
+    Each page visit is tracked as a separate event.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 4 — WHAT HAPPENS AFTER DEPLOYMENT ON VERCEL
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  DAY 1 — DEPLOYMENT DAY
+    - The code is deployed to Vercel.
+    - From the very first real visitor, PageView events start flowing into
+      Meta Events Manager.
+    - You can verify this by opening Meta Business Manager > Events Manager >
+      Your Pixel > Test Events, and then opening the live website. You will
+      see the event appear within 1-2 seconds.
+
+  FIRST 7 DAYS — LEARNING PHASE
+    - Meta's algorithm begins receiving data about who visits your website.
+    - It starts building a profile of what kind of people visit
+      tgmontessori.com (age, interests, location, behavior on Meta apps).
+    - During this phase, if you are running any Meta ads, they will be in
+      "learning phase" and performance may vary.
+    - The more visitors the site gets, the faster Meta's algorithm learns.
+
+  AFTER 30-50 CONVERSIONS OR ~1,000 PAGEVIEWS
+    - Meta has enough data to exit the learning phase.
+    - Your ads can now use "Retargeting" — showing ads specifically to people
+      who have already visited your website. This is one of the most powerful
+      ad strategies available.
+    - Example: A visitor views the Products page but does not contact you.
+      Meta can now show them your ad on Facebook/Instagram the next day,
+      reminding them about TG Montessori.
+
+  ONGOING — CUSTOM AUDIENCES AND LOOKALIKE AUDIENCES
+    - Website Custom Audience: You can create an audience of everyone who
+      visited your site in the last 30, 60, or 180 days.
+    - Lookalike Audience: Meta finds NEW people who have similar profiles to
+      your existing website visitors. This is extremely powerful for reaching
+      new potential customers who have never heard of TG Montessori but are
+      likely to be interested.
+    - These audiences can be used in any Facebook or Instagram ad campaign.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 5 — WHAT THE PIXEL CURRENTLY TRACKS (BASE EVENTS)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Currently, the Pixel is installed with the BASE CODE only. This means it
+automatically tracks:
+
+  PageView — Every time any page of the website is loaded.
+
+That is the only event firing right now. This is the correct starting point.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 6 — ADDITIONAL EVENTS THAT CAN BE ADDED (FUTURE SCOPE)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Meta supports Standard Events that can be added to specific actions on the site.
+These give much more powerful targeting and optimization capabilities.
+
+  EVENT NAME        TRIGGER POINT                   BUSINESS VALUE
+  ─────────────────────────────────────────────────────────────────
+  ViewContent       User opens a product detail     Know which products
+                    popup/modal                     get the most interest
+
+  AddToCart         User adds a product to the      Target cart abandoners
+                    enquiry cart                    with ads
+
+  InitiateCheckout  User opens the cart drawer      High-intent audience for
+                    to review items                 retargeting
+
+  Contact           User submits a contact form     Track lead generation
+                    or clicks the email link        effectiveness
+
+  Search            User types in the product       Understand what visitors
+                    search box                      are looking for
+
+These events require additional code changes and would be implemented in a
+future phase as agreed with the client.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 7 — HOW TO VERIFY THE PIXEL IS WORKING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+METHOD 1 — Meta Events Manager (Recommended)
+  1. Go to business.facebook.com
+  2. Click "Events Manager" in the left menu
+  3. Select your Pixel (ID: 1010073434853765)
+  4. Click "Test Events"
+  5. Enter your website URL and click "Open Website"
+  6. Your website opens. Within 1-2 seconds, PageView should appear
+     in the Test Events panel.
+
+METHOD 2 — Meta Pixel Helper (Chrome Extension)
+  1. Install "Meta Pixel Helper" from the Chrome Web Store (free, by Meta)
+  2. Visit your website in Chrome
+  3. Click the Meta Pixel Helper icon in the browser toolbar
+  4. It will show a green checkmark and confirm:
+     "Pixel ID 1010073434853765 — PageView fired successfully"
+
+METHOD 3 — Browser Developer Tools
+  1. Open your website
+  2. Press F12 to open Developer Tools
+  3. Go to the "Network" tab
+  4. Filter by "facebook"
+  5. You will see a request to "connect.facebook.net/en_US/fbevents.js"
+     and a subsequent request to "facebook.com/tr?id=1010073434853765"
+     with status 200 (success)
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SECTION 8 — PRIVACY AND COMPLIANCE NOTES
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+The Meta Pixel collects browser-level data. For full compliance:
+
+  - If targeting users in the European Union (EU/EEA), a cookie consent
+    banner is required before the Pixel fires. Indian websites are not
+    currently subject to GDPR but this may change.
+
+  - The Pixel does NOT collect or store personally identifiable information
+    (name, phone, email) unless specific advanced matching is enabled.
+    Advanced matching is NOT currently enabled on this installation.
+
+  - Meta's Data Policy governs how this data is used on their side.
+    The website owner (TG Montessori) is responsible for disclosing
+    the use of the Meta Pixel in their Privacy Policy page.
+
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  SUMMARY FOR CLIENT PRESENTATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  What was done   : Meta Pixel base code (ID: 1010073434853765) installed
+                    on all pages of tgmontessori.com via the root layout file.
+
+  How it was done : Using Next.js <Script strategy="afterInteractive"> which
+                    is the industry-standard correct method for Next.js apps.
+                    Does not slow down the website in any way.
+
+  What it tracks  : Every page visit (PageView event) across the entire site.
+
+  What it enables : Website Custom Audiences, Lookalike Audiences, and
+                    Retargeting campaigns on Facebook and Instagram.
+
+  What happens    : From day one of deployment, visitor data flows into
+  after deploy      Meta Business Manager. After 7-30 days of traffic,
+                    retargeting campaigns can be launched using this data.
+
+  Next steps      : Add Standard Events (ViewContent, AddToCart, Contact)
+                    in Phase 2 for deeper campaign optimization.
+
+================================================================================
+  END OF DOCUMENT
+================================================================================

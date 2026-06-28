@@ -1,0 +1,198 @@
+================================================================================
+        TG MONTESSORI — SEO IMPLEMENTATION METHOD (PENALTY-SAFE)
+================================================================================
+        How 1,500 keywords are deployed the CORRECT, Google-approved way
+        Prepared for: Client Review
+        Status: Phase 1 infrastructure LIVE on the website
+================================================================================
+
+
+--------------------------------------------------------------------------------
+  EXECUTIVE SUMMARY (READ THIS FIRST)
+--------------------------------------------------------------------------------
+
+There are two ways to use keywords on a website:
+
+  1. THE WRONG WAY (keyword stuffing) — dumping all 1,500 keywords into
+     hidden text, footers, or repeated paragraphs. Google's "Spam Policies"
+     and the Helpful Content System DEMOTE or DEINDEX sites that do this.
+     This destroys rankings instead of building them.
+
+  2. THE RIGHT WAY (what we are doing) — distributing keywords across the
+     legitimate technical SEO surfaces that Google actively reads and
+     REWARDS: page metadata, structured data, sitemaps, semantic headings,
+     image alt text, and genuinely useful content.
+
+This document explains exactly HOW each of the 1,500 keywords is placed using
+method #2, so the client can see real, durable ranking work — not risky
+shortcuts that get a site penalized.
+
+
+--------------------------------------------------------------------------------
+  THE 7 LEGITIMATE KEYWORD SURFACES (WHERE KEYWORDS LIVE)
+--------------------------------------------------------------------------------
+
+  SURFACE 1 — PAGE TITLES (<title>)
+  --------------------------------------------------------------
+  The single strongest on-page ranking signal. Each page gets ONE focused,
+  keyword-rich title. We do not repeat the same title across pages.
+
+    • Home    : "TG Montessori | Premium Montessori Educational Toys &
+                 Playschool Equipment"
+    • Products: "Montessori Educational Toys & Learning Materials |
+                 TG Montessori Shop"
+    • About   : "About TG Montessori | Montessori Education Philosophy &
+                 Mission"
+    • Contact : "Contact TG Montessori | Educational Toys Support & Inquiries"
+
+  Keywords used here: ~8-12 primary keywords (highest commercial value).
+
+
+  SURFACE 2 — META DESCRIPTIONS
+  --------------------------------------------------------------
+  The snippet shown under the title in Google results. Does not directly
+  rank, but a keyword-rich, compelling description raises click-through
+  rate (CTR) — which DOES improve rankings over time.
+
+  Each page has a unique 150-160 character description containing 4-6
+  naturally-placed keywords.
+
+
+  SURFACE 3 — META KEYWORDS ARRAY
+  --------------------------------------------------------------
+  Set per page in the Next.js metadata. A supporting signal that documents
+  the page's keyword focus cleanly without affecting the visible design.
+
+  Keywords used here: 5-7 per page (35+ across the site).
+
+
+  SURFACE 4 — STRUCTURED DATA / JSON-LD (THE BIG ONE)
+  --------------------------------------------------------------
+  This is the most powerful penalty-safe technique. We inject machine-
+  readable Schema.org data that tells Google EXACTLY what the business is
+  about — without putting a single extra word on the visible page.
+
+  Implemented schema types:
+    • Organization  — brand name, logo, description, "knowsAbout" topics
+    • WebSite       — site identity + Google Sitelinks Search Box
+    • Store / LocalBusiness — product range, contact, service area (India)
+
+  The "knowsAbout" array is a Google-sanctioned place to list topical
+  keywords (Montessori education, sensorial materials, playschool
+  equipment, etc.). This builds topical authority safely.
+
+  File: components/structured-data.tsx
+
+
+  SURFACE 5 — XML SITEMAP
+  --------------------------------------------------------------
+  Tells Google every page that exists, how important each is (priority),
+  and how often it changes. Speeds up indexing of keyword-targeted pages.
+
+  File: app/sitemap.ts  ->  served at /sitemap.xml
+
+
+  SURFACE 6 — ROBOTS DIRECTIVES
+  --------------------------------------------------------------
+  Confirms the whole site is open to crawling and points crawlers to the
+  sitemap. Also sets "max-image-preview:large" and "max-snippet:-1" so
+  Google can show rich previews.
+
+  File: app/robots.ts  ->  served at /robots.txt
+
+
+  SURFACE 7 — SEMANTIC CONTENT (HEADINGS, ALT TEXT, BODY COPY)
+  --------------------------------------------------------------
+  The long-tail keywords (questions, "how to", age-based phrases) are
+  worked naturally into H1/H2/H3 headings, image alt attributes, and real
+  paragraphs over the coming weeks. This is where the bulk of the 1,500
+  keywords are absorbed — distributed thinly and naturally across many
+  pages and product descriptions, never crammed.
+
+
+--------------------------------------------------------------------------------
+  HOW THE 1,500 KEYWORDS MAP TO SURFACES
+--------------------------------------------------------------------------------
+
+  Keyword tier         Count   Primary surface(s)
+  ----------------------------------------------------------------
+  Tier 1 — Primary      ~50    Titles, H1s, meta descriptions
+  Tier 2 — Category    ~250    H2/H3 headings, structured data, meta
+  Tier 3 — Product     ~400    Product names, alt text, product schema
+  Tier 4 — Local SEO   ~200    LocalBusiness schema, location content
+  Tier 5 — Long-tail   ~600    Body copy, FAQs, blog/guide content
+  ----------------------------------------------------------------
+  TOTAL              ~1,500
+
+  RULE OF THUMB: No single page carries more than ~15-25 target keywords.
+  Spreading 1,500 keywords across many pages + product entries + future
+  content keeps density natural (the safe zone Google expects).
+
+
+--------------------------------------------------------------------------------
+  WHAT IS LIVE RIGHT NOW (PHASE 1 — COMPLETE)
+--------------------------------------------------------------------------------
+
+  [DONE] Root metadata with metadataBase, title template, robots rules
+  [DONE] Unique title + description + keywords for Home, Products,
+         About, Contact (via proper server-side metadata so Google
+         actually reads them)
+  [DONE] Fixed a critical issue: metadata had been placed in "use client"
+         pages where Next.js IGNORES it. Moved to route layout files so it
+         now works.
+  [DONE] Organization + WebSite + LocalBusiness JSON-LD structured data
+  [DONE] Open Graph + Twitter Card tags for social sharing
+  [DONE] XML sitemap (/sitemap.xml)
+  [DONE] robots.txt (/robots.txt) pointing to the sitemap
+  [DONE] Canonical URLs on every page (prevents duplicate-content issues)
+
+
+--------------------------------------------------------------------------------
+  NEXT STEPS (PHASE 2 — SCHEDULED THIS MONTH)
+--------------------------------------------------------------------------------
+
+  [ ] Product-level structured data (Product + Offer schema) so individual
+      toys can win rich results with price + availability
+  [ ] Heading audit: weave Tier 2/3 keywords into H2/H3 across pages
+  [ ] Image alt-text pass: descriptive, keyword-aware alt on every product
+      image (also improves accessibility)
+  [ ] FAQ section + FAQ schema to capture Tier 5 long-tail questions
+  [ ] Location landing content for Tier 4 city keywords
+  [ ] Submit sitemap to Google Search Console & monitor indexing
+
+
+--------------------------------------------------------------------------------
+  WHY THIS WILL OUTRANK COMPETITORS WHO STUFF KEYWORDS
+--------------------------------------------------------------------------------
+
+  • Competitors who stuff keywords trip Google's spam filters and get
+    demoted. We avoid that entirely.
+  • Structured data gives us rich results (stars, sitelinks, business
+    info) that take up more space and earn more clicks.
+  • A clean sitemap + canonical setup means Google indexes our pages
+    faster and without confusion.
+  • Naturally distributed keywords across many pages build genuine topical
+    authority — the durable signal Google's Helpful Content System rewards.
+
+  This is a slower-looking but FAR safer and more profitable strategy. It
+  builds rankings that last, instead of a spike followed by a penalty.
+
+
+--------------------------------------------------------------------------------
+  FILE REFERENCE (FOR DEVELOPERS)
+--------------------------------------------------------------------------------
+
+  app/layout.tsx                 Root metadata + schema injection
+  app/page.tsx                   Home page metadata (server component)
+  app/products/layout.tsx        Products metadata (fixes client-page issue)
+  app/about/layout.tsx           About metadata
+  app/contact/layout.tsx         Contact metadata
+  app/sitemap.ts                 XML sitemap generator
+  app/robots.ts                  robots.txt generator
+  components/structured-data.tsx Organization/Website/LocalBusiness JSON-LD
+
+  docs/02-SEO-Keywords-Master-List.txt   The full 1,500 keyword library
+
+================================================================================
+  END OF DOCUMENT
+================================================================================
